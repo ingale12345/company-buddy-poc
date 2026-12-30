@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node", "multer"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
+    "paths": {
+      "@buddy/contracts": ["../../libs/contracts/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

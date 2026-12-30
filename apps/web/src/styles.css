@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Anek Devanagari', system-ui, sans-serif;
+
+  --color-ground: #e9edf4;
+  --color-paper: #ffffff;
+  --color-ink: #1b2747;
+  --color-muted: #566182;
+  --color-line: #cfd6e4;
+  --color-alert: #a8261c;
+  /* The highlighter. Used only for evidence: citations and the passages they point to. */
+  --color-marker: #ffe04a;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

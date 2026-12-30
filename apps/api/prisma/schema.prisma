@@ -1,0 +1,46 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DocumentStatus {
+  PARSING
+  CHUNKING
+  EMBEDDING
+  READY
+  FAILED
+}
+
+model Document {
+  id            String         @id @default(uuid()) @db.Uuid
+  name          String
+  status        DocumentStatus @default(PARSING)
+  error         String?
+  pageCount     Int?           @map("page_count")
+  chunkCount    Int            @default(0) @map("chunk_count")
+  embeddedCount Int            @default(0) @map("embedded_count")
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  chunks        Chunk[]
+
+  @@map("documents")
+}
+
+/// One passage of a document and its embedding. Prisma has no vector type, so the column is
+/// written and searched with raw SQL.
+model Chunk {
+  id         String                     @id @default(uuid()) @db.Uuid
+  documentId String                     @map("document_id") @db.Uuid
+  ordinal    Int
+  page       Int?
+  content    String
+  embedding  Unsupported("vector(1536)")
+  document   Document                   @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, ordinal])
+  @@map("chunks")
+}
